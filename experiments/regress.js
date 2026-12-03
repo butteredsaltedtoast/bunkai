@@ -178,7 +178,7 @@ kuromoji.builder({dicPath: "node_modules/kuromoji/dict"}).build((err, t) => {
     check("beam-door", ctx.beam(t, "ドアをしめてもいいですか").text, "ドアを閉めてもいいですか");
     check("beam-piano", ctx.beam(t, "いもうとはピアノをひいています").text, "妹はピアノを弾いています");
     has("beam-cold", ctx.beam(t, "かぜをひいてがっこうをやすみました").text, "風邪を");
-    check("beam-yoru", ctx.beam("きのうのよるははやくねました").text, "昨日の夜は早く寝ました");
+    check("beam-yoru", ctx.beam(t, "きのうのよるははやくねました").text, "昨日の夜は早く寝ました");
     check("beam-photo", ctx.beam(t, "こうえんでしゃしんをとりました").text, "公園で写真を撮りました");
     check("beam-returns-words", Array.isArray(ctx.beam(t, "ねこ").words), true);
 
@@ -197,7 +197,7 @@ kuromoji.builder({dicPath: "node_modules/kuromoji/dict"}).build((err, t) => {
 
     check("num-oku", ctx.parseJaNumber("3億"), 3e8); // number test!!
     check("num-man-alone", ctx.parseJaNumber("万"), 10000);
-    check("num-hyaku-alone", ct.parseJaNumber("百"), 100);
+    check("num-hyaku-alone", ctx.parseJaNumber("百"), 100);
     check("num-comma", ctx.parseJaNumber("1,000"), 1000);
     check("read-zero", ctx.numberReading(0), "ぜろ");
     check("read-1000", ctx.numberReading(1000), "せん");
