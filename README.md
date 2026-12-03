@@ -1,6 +1,6 @@
 # Bunkai (分解)
 
-Bunkai is a Chrome extension made primarily for beginners that breaks down Japanese sentences that you highlight into word-by-word translations!
+Bunkai is a browser extension made primarily for beginners that breaks down Japanese sentences that you highlight into word-by-word translations!
 
 You can [try it](https://butteredsaltedtoast.github.io/bunkai/site/) out in your browser here before you decide if you want it.
 
@@ -43,6 +43,12 @@ I'm glad you asked! Here's a somewhat foolproof guide unless you're a really, re
 
 Then you're done! Configure it however which way you want it in the settings, then you can start using it.
 
+On Firefox it's pretty much the same deal, just grab `bunkai-firefox.zip` instead:
+- Go to about:debugging#/runtime/this-firefox
+- Click Load Temporary Add-on and point it at the manifest.json inside the unzipped folder.
+
+The catch is Firefox forgets temporary add-ons when you close it, since it isn't signed yet, so you'll have to load it again next time. If you'd rather build the zip yourself, run `./build-firefox.sh` from the repo root.
+
 ## ok, but how does it do all that though??
 
 Let's go through the whole process that the extension currently uses.
@@ -73,7 +79,7 @@ Yes, of course there are. It works, but there are some issues that need to be re
 - Kanji guessing for hiragana is still pretty rough. Even the trigram model isn't enough sometimes because context can be pretty much anywhere in the sentence. Looking into ways to make it better though!!
 
 Other than actual issues, just some qualms I have with it:
-- It's still Chrome only, but I use Firefox, so I can't even use my own extension?! I'm making a Firefox port at some point.
+- There's a Firefox port now so I can finally use my own extension, but it's a temporary add-on until I get it signed and onto AMO.
 - Not on the Chrome Web Store yet so the install is a little sketchy. I am working on getting it up there though.
 - You have to install an 80 megabyte model to get the translations.
 
