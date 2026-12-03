@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Bunkai",
+  "version": "3.0",
+  "description": "Highlight Japanese text for a word-by-word breakdown. Now runs fully offline, no API key needed!",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bunkai@butteredsaltedtoast.github.io",
+      "strict_min_version": "115.0"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "permissions": ["storage", "contextMenus"],
+  "background": {
+    "scripts": [
+      "lib/kuromoji.js",
+      "dict.js",
+      "lookup.js",
+      "merge.js",
+      "deinflect.js",
+      "segment.js",
+      "roles.js",
+      "posnames.js",
+      "ngram.js",
+      "kanjify.js",
+      "numbers.js",
+      "examples.js",
+      "analyze.js",
+      "translate.firefox.js",
+      "engine.firefox.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["popup.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "settings.html"
+  },
+  "commands": {
+    "analyze-selection": {
+      "suggested_key": {"default": "Alt+B"},
+      "description": "Break down the selected Japanese text"
+    }
+  }
+}
